@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { PageHero, SEO } from '../components/ui';
 import { useCertifiedUsers } from '../hooks/useApi';
 import { useDebounce, formatLocalizedDate, safeSessionStorage } from '../shared/lib';
@@ -71,35 +70,6 @@ export default function CertifiedUsers() {
 			<PageHero title={t('Реестр сертифицированных специалистов')} />
 
 			<div ref={listRef} className='max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-28'>
-				{/* Информационная плашка: конфиденциальность и переход к проверке сертификата */}
-				<div className='mb-6 bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
-					<div className='space-y-1'>
-						<div className='flex items-center gap-2'>
-							<span className='inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#283375]/10 text-[#283375]'>
-								{isLoading ? '...' : `${t('Всего в реестре')}: ${count}`}
-							</span>
-						</div>
-						<p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>
-							{t('В целях защиты персональных данных публикуются только ФИО, специальность и дата выдачи документа.')}
-						</p>
-					</div>
-
-					<Link
-						to='/verify'
-						className='inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#283375] text-white text-xs sm:text-sm font-bold hover:bg-[#1e265c] transition-colors shrink-0 shadow-xs'
-					>
-						<svg className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-							<path
-								strokeLinecap='round'
-								strokeLinejoin='round'
-								strokeWidth={2}
-								d='M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
-							/>
-						</svg>
-						<span>{t('Проверить сертификат')}</span>
-					</Link>
-				</div>
-
 				{/* Поиск по ФИО или специальности */}
 				<div className='mb-6'>
 					<SearchInput
@@ -110,9 +80,9 @@ export default function CertifiedUsers() {
 						placeholder={t('Поиск по ФИО или специальности...')}
 						size='lg'
 					/>
-					{!isLoading && search && (
+					{!isLoading && (
 						<p className='mt-2.5 text-xs text-slate-500 pl-1'>
-							{t('Найдено специалистов:')}{' '}
+							{search ? t('Найдено специалистов:') : `${t('Всего в реестре')}:`}{' '}
 							<span className='font-bold text-[#283375]'>{count}</span>
 						</p>
 					)}
