@@ -119,17 +119,15 @@ export default function CertifiedUsers() {
 							<table className='w-full text-left border-collapse'>
 								<thead>
 									<tr className='bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider'>
-										<th className='py-3.5 px-4 w-16 text-center'>№</th>
-										<th className='py-3.5 px-4'>{t('ФИО специалиста')}</th>
-										<th className='py-3.5 px-4'>{t('Специальность / Квалификация')}</th>
-										<th className='py-3.5 px-4 w-40 text-right sm:text-left whitespace-nowrap'>
+										<th className='py-3.5 px-5'>{t('ФИО специалиста')}</th>
+										<th className='py-3.5 px-5'>{t('Специальность / Квалификация')}</th>
+										<th className='py-3.5 px-5 w-44 text-right sm:text-left whitespace-nowrap'>
 											{t('Дата выдачи')}
 										</th>
 									</tr>
 								</thead>
 								<tbody className='divide-y divide-slate-100 text-sm'>
-									{users.map((user, idx) => {
-										const rowNumber = (page - 1) * PAGE_SIZE + idx + 1;
+									{users.map((user) => {
 										const displayName =
 											i18n.language === 'en' ? transliterate(user.full_name) : user.full_name;
 										const displayProfession = user.profession
@@ -144,16 +142,13 @@ export default function CertifiedUsers() {
 												key={user.id}
 												className='hover:bg-slate-50/70 transition-colors'
 											>
-												<td className='py-3.5 px-4 text-center text-xs font-semibold text-slate-400 tabular-nums'>
-													{rowNumber}
-												</td>
-												<td className='py-3.5 px-4 font-semibold text-slate-900'>
+												<td className='py-3.5 px-5 font-semibold text-slate-900'>
 													{displayName}
 												</td>
-												<td className='py-3.5 px-4 text-slate-600'>
+												<td className='py-3.5 px-5 text-slate-600'>
 													{displayProfession}
 												</td>
-												<td className='py-3.5 px-4 text-slate-500 text-xs sm:text-sm whitespace-nowrap text-right sm:text-left tabular-nums'>
+												<td className='py-3.5 px-5 text-slate-500 text-xs sm:text-sm whitespace-nowrap text-right sm:text-left tabular-nums'>
 													{displayDate}
 												</td>
 											</tr>
