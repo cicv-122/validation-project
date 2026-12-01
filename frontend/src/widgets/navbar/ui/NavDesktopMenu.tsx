@@ -46,6 +46,7 @@ export function NavDesktopMenu({
 	];
 
 	const dbItems = [
+		{ to: '/documents/certified-users', label: t('Реестр сертифицированных'), isActive: location.pathname === '/documents/certified-users' },
 		{ to: '/documents/assessment-centers', label: t('Центры оценки компетенций'), isActive: location.pathname === '/documents/assessment-centers' },
 		{ to: '/documents/experts', label: t('База данных экспертов'), isActive: location.pathname === '/documents/experts' },
 	];

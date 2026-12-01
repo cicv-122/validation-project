@@ -541,5 +541,17 @@
   "Укажите номер телефона для связи (Шаг 1)": "Please enter contact phone number (Step 1)",
   "Укажите вашу профессию (Шаг 2)": "Please enter your profession (Step 2)",
   "Необходимо подтвердить согласие на обработку данных (Шаг 4)": "Consent to personal data processing is required (Step 4)",
-  "Необходимо подтвердить согласие на обработку данных": "Consent to personal data processing is required"
+  "Необходимо подтвердить согласие на обработку данных": "Consent to personal data processing is required",
+  "Реестр сертифицированных": "Certified Registry",
+  "Реестр сертифицированных специалистов": "Registry of Certified Specialists",
+  "Официальный список специалистов, прошедших независимую сертификацию или валидацию профессиональной квалификации в Центре независимой сертификации и валидации при Министерстве просвещения Кыргызской Республики.": "Official list of specialists who have passed independent certification or validation of professional qualifications at the Center for Independent Certification and Validation under the Ministry of Education of the Kyrgyz Republic.",
+  "Всего в реестре": "Total in registry",
+  "В целях защиты персональных данных публикуются только ФИО, специальность и дата выдачи документа.": "To protect personal data, only full name, profession, and issue date are published.",
+  "Проверить сертификат": "Verify Certificate",
+  "Поиск по ФИО или специальности...": "Search by full name or profession...",
+  "Загрузка реестра...": "Loading registry...",
+  "Не удалось загрузить список. Пожалуйста, попробуйте позже.": "Failed to load the list. Please try again later.",
+  "ФИО специалиста": "Specialist Full Name",
+  "Специальность / Квалификация": "Profession / Qualification",
+  "Дата выдачи": "Issue Date"
 }

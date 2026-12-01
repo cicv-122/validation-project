@@ -20,6 +20,7 @@ export function useNavState() {
 		'/about/additional-info',
 	]);
 	const isDbActive = isSectionActive([
+		'/documents/certified-users',
 		'/documents/assessment-centers',
 		'/documents/experts',
 	]);

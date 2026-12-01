@@ -104,6 +104,19 @@ class CertifiedUserNewsSerializer(serializers.ModelSerializer):
         return obj.image.url if obj.image else None
 
 
+class PublicCertifiedUserListSerializer(serializers.ModelSerializer):
+    """
+    Публичный минимальный сериализатор реестра сертифицированных специалистов.
+    Отдаёт строго только ФИО, специальность и дату выдачи — без ПИН/ИНН,
+    номера сертификата, QR-кода, фото и персональных документов.
+    """
+    full_name = serializers.CharField(source='get_full_name', read_only=True)
+
+    class Meta:
+        model = CertifiedUser
+        fields = ['id', 'full_name', 'profession', 'issued_date']
+
+
 class CertifiedUserSerializer(serializers.ModelSerializer):
     full_name = serializers.CharField(source='get_full_name', read_only=True)
     image = serializers.SerializerMethodField()

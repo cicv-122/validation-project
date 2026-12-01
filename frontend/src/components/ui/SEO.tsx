@@ -7,10 +7,11 @@ interface SEOProps {
 	title: string;
 	description: string;
 	ogImage?: string;
+	noIndex?: boolean;
 	structuredData?: object | object[];
 }
 
-export default function SEO({ title, description, ogImage, structuredData }: SEOProps) {
+export default function SEO({ title, description, ogImage, noIndex, structuredData }: SEOProps) {
 	const { pathname } = useLocation();
 	const canonical = `${BASE_URL}${pathname}`;
 
@@ -19,6 +20,7 @@ export default function SEO({ title, description, ogImage, structuredData }: SEO
 			{/* Основные */}
 			<title>{title}</title>
 			<meta name='description' content={description} />
+			{noIndex && <meta name='robots' content='noindex, nofollow' />}
 			<link rel='canonical' href={canonical} />
 
 			{/* Open Graph */}

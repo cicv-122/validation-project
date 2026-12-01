@@ -10,12 +10,13 @@ from apps.document.models import (
 from apps.document.professions_dict import PROFESSIONS_DICTIONARY
 from .serializers import (
     ProfStandardSerializer, DevelopmentPartnerSerializer,
-    AssessmentCenterSerializer, AppraisersExpertSerializer, CertifiedUserSerializer
+    AssessmentCenterSerializer, AppraisersExpertSerializer,
+    CertifiedUserSerializer, PublicCertifiedUserListSerializer,
 )
 
 
 class CertifiedUserPagination(PageNumberPagination):
-    page_size = 20
+    page_size = 30
     page_size_query_param = 'page_size'
     max_page_size = 100
 
@@ -44,7 +45,7 @@ class AppraisersExpertListView(generics.ListAPIView):
     serializer_class = AppraisersExpertSerializer
 
 class CertifiedUserListView(generics.ListAPIView):
-    serializer_class = CertifiedUserSerializer
+    serializer_class = PublicCertifiedUserListSerializer
     pagination_class = CertifiedUserPagination
 
     def get_queryset(self):
@@ -61,12 +62,11 @@ class CertifiedUserListView(generics.ListAPIView):
                     search_lower in translations.get('en', '').lower()):
                     matching_professions.append(ru_key)
 
-            # Construct query
+            # Construct query (только ФИО и профессия — без поиска по рег. номеру и ИНН)
             q_filter = (
                 Q(last_name__icontains=search) |
                 Q(first_name__icontains=search) |
-                Q(sur_name__icontains=search) |
-                Q(registration_number__icontains=search)
+                Q(sur_name__icontains=search)
             )
             if matching_professions:
                 q_filter |= Q(profession__in=matching_professions)
