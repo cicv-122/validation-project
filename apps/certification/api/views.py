@@ -15,6 +15,7 @@ from apps.certification.models import (
     ApplicationDocument,
     CallbackRequest,
     Profession,
+    StaffProfile,
 )
 from apps.certification.api.serializers import (
     CertificationApplicationSerializer,
