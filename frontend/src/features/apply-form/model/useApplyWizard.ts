@@ -177,9 +177,18 @@ export function useApplyWizard() {
 			setSubmitResult({ success: true, regNumber: response.data.registration_number });
 			removeFormDraft();
 		} catch (err: any) {
-			const msg = err?.response?.data
-				? Object.values(err.response.data).flat().join(' ')
-				: 'Произошла ошибка при отправке заявки. Попробуйте ещё раз.';
+			const respData = err?.response?.data;
+			let msg = 'Произошла ошибка при отправке заявки. Попробуйте ещё раз.';
+			if (typeof respData === 'string') {
+				if (!respData.trim().startsWith('<') && respData.length < 300) {
+					msg = respData;
+				} else {
+					msg = 'Ошибка сервера при отправке заявки. Пожалуйста, попробуйте ещё раз через минуту.';
+				}
+			} else if (respData && typeof respData === 'object') {
+				const extracted = Object.values(respData).flat().filter(Boolean).join(' ');
+				if (extracted) msg = extracted;
+			}
 			setSubmitResult({ success: false, error: msg });
 		} finally {
 			setIsSubmitting(false);
