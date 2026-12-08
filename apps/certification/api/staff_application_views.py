@@ -55,11 +55,13 @@ class StaffApplicationsListView(APIView):
             # но в блоке "На рассмотрении" видит строго только своих!
             qs = CertificationApplication.objects.all()
 
-        # Исключаем мягко удаленные и архивные теневые дела реестра
-        qs = qs.filter(deleted_at__isnull=True).exclude(origin='registry_archive')
+        # Исключаем мягко удаленные и (для не-архивных вкладок) теневые дела реестра
+        status_filter = request.query_params.get('status')
+        qs = qs.filter(deleted_at__isnull=True)
+        if status_filter not in ('rejected', 'rejected_exam', 'rejected_cancelled'):
+            qs = qs.exclude(origin='registry_archive')
 
         # Фильтр по статусу и подстатусам
-        status_filter = request.query_params.get('status')
         if status_filter:
             if status_filter in ('under_review', 'under_review_docs', 'assessment_scheduled'):
                 # В блоке "На рассмотрении" рядовой сотрудник видит СТРОГО только тех, кого ведет сам!

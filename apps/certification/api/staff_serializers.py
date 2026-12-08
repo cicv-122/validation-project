@@ -77,8 +77,9 @@ class StaffProfileSerializer(serializers.ModelSerializer):
         ).count()
         scheduled_count = under_review_qs.filter(status__in=['assessment_scheduled', 'assessment_in_progress']).count()
         docs_review_count = under_review_qs.filter(status='under_review').count()
-        rejected_exam_count = qs.filter(status='rejected').count()
-        rejected_cancelled_count = qs.filter(status='cancelled').count()
+        archive_qs = CertificationApplication.objects.filter(deleted_at__isnull=True)
+        rejected_exam_count = archive_qs.filter(status='rejected').count()
+        rejected_cancelled_count = archive_qs.filter(status='cancelled').count()
         online_count = qs.filter(status='submitted', origin='online').count()
         in_person_count = qs.filter(status='submitted', origin='in_person').count()
 
@@ -92,7 +93,7 @@ class StaffProfileSerializer(serializers.ModelSerializer):
             'scheduled': scheduled_count,
             'approved': under_review_qs.filter(status='approved').count(),
             'completed': qs.filter(status='completed').count(),
-            'rejected': qs.filter(status__in=['rejected', 'cancelled']).count(),
+            'rejected': archive_qs.filter(status__in=['rejected', 'cancelled']).count(),
             'rejected_exam': rejected_exam_count,
             'rejected_cancelled': rejected_cancelled_count,
             'validation_count': qs.filter(application_type='validation').count(),
