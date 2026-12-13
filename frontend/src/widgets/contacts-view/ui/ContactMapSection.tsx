@@ -6,8 +6,9 @@ export interface ContactMapSectionProps {
 	yandexLang: string;
 }
 
-export const ContactMapSection: React.FC<ContactMapSectionProps> = ({ yandexLang }) => {
-	const { t } = useTranslation();
+export const ContactMapSection: React.FC<ContactMapSectionProps> = () => {
+	const { t, i18n } = useTranslation();
+	const googleLang = i18n.language === 'en' ? 'en' : i18n.language === 'ky' ? 'ky' : 'ru';
 
 	return (
 		<div className='bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden'>
@@ -69,13 +70,14 @@ export const ContactMapSection: React.FC<ContactMapSectionProps> = ({ yandexLang
 				</div>
 			</div>
 
-			{/* Встроенная карта Яндекс */}
+			{/* Встроенная карта Google Maps (без рекламы) */}
 			<div className='w-full h-[520px] bg-slate-100'>
 				<iframe
 					title={t('Карта проезда к ЦНСВ')}
-					src={`https://yandex.ru/map-widget/v1/?ll=${BISHKEK_LON}%2C${BISHKEK_LAT}&z=18&pt=${BISHKEK_LON},${BISHKEK_LAT},pm2blm&lang=${yandexLang}`}
+					src={`https://maps.google.com/maps?q=${BISHKEK_LAT},${BISHKEK_LON}&z=17&hl=${googleLang}&output=embed`}
 					className='w-full h-full border-0'
 					loading='lazy'
+					referrerPolicy='no-referrer-when-downgrade'
 					allowFullScreen
 				/>
 			</div>

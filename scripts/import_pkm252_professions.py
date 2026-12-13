@@ -111,6 +111,7 @@ def parse_docx_table(docx_path):
     current_section = ''
     current_num = ''
     current_prof_name = ''
+    pending_okz = ''
 
     for r in rows:
         cells = [' '.join([t.text for t in c.findall('.//w:t', namespaces) if t.text]).strip() for c in r.findall('.//w:tc', namespaces)]
@@ -126,8 +127,10 @@ def parse_docx_table(docx_path):
         if cells[0].isdigit():
             current_num = cells[0]
             current_prof_name = cells[2] if len(cells) > 2 else ''
-        elif len(cells) > 3 and cells[1].isdigit():
-            okz = cells[1].strip()
+            pending_okz = cells[1].strip() if len(cells) > 1 else ''
+        elif len(cells) > 3 and (re.match(r'^[\d\s]+$', cells[1].strip()) or pending_okz):
+            okz = cells[1].strip() or pending_okz
+            pending_okz = ''
             qual_name = cells[3].strip()
             level_str = cells[4].strip() if len(cells) > 4 else ''
             
