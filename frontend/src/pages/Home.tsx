@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import HeroSection from '../components/home/HeroSection';
 import NewsSection from '../components/home/NewsSection';
-import { StatisticsSection } from '../widgets/statistics';
 import { SEO } from '../components/ui';
 import { useHomeNews, useSliders } from '../hooks/useApi';
 
@@ -26,7 +25,6 @@ export default function Home() {
 				structuredData={organizationSchema}
 			/>
 			<HeroSection sliders={sliders} isLoading={slidersLoading} />
-			<StatisticsSection />
 			<NewsSection news={news} isLoading={newsLoading} />
 		</div>
 	);
