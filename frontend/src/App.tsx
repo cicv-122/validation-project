@@ -13,7 +13,7 @@ const ApplicationStatus = lazy(() => import('./pages/ApplicationStatus'));
 const Apply = lazy(() => import('./pages/Apply'));
 const AssessmentCenters = lazy(() => import('./pages/AssessmentCenters'));
 const AssessmentCenterDetail = lazy(() => import('./pages/AssessmentCenterDetail'));
-// const CertifiedUsers = lazy(() => import('./pages/CertifiedUsers'));
+const CertifiedUsers = lazy(() => import('./pages/CertifiedUsers'));
 const VerifyCertificate = lazy(() => import('./pages/VerifyCertificate'));
 const Experts = lazy(() => import('./pages/Experts'));
 const Home = lazy(() => import('./pages/Home'));
@@ -97,7 +97,7 @@ function AppContent() {
 						<Route path='documents/assessment-centers' element={<AssessmentCenters />} />
 						<Route path='documents/assessment-centers/:id' element={<AssessmentCenterDetail />} />
 						<Route path='documents/experts' element={<Experts />} />
-						<Route path='documents/certified-users' element={<Navigate to='/' replace />} />
+						<Route path='documents/certified-users' element={<CertifiedUsers />} />
 						<Route path='documents/prof-standards' element={<ProfStandards />} />
 						<Route path='verify' element={<VerifyCertificate />} />
 						<Route path='verify/*' element={<VerifyCertificate />} />

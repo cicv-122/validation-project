@@ -3,6 +3,7 @@ import HeroSection from '../components/home/HeroSection';
 import NewsSection from '../components/home/NewsSection';
 import { SEO } from '../components/ui';
 import { useHomeNews, useSliders } from '../hooks/useApi';
+import { StatisticsSection } from '../widgets/statistics';
 
 const organizationSchema = {
 	'@context': 'https://schema.org',
@@ -25,6 +26,7 @@ export default function Home() {
 				structuredData={organizationSchema}
 			/>
 			<HeroSection sliders={sliders} isLoading={slidersLoading} />
+			<StatisticsSection />
 			<NewsSection news={news} isLoading={newsLoading} />
 		</div>
 	);

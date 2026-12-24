@@ -39,6 +39,14 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
+									to='/documents/certified-users'
+									className='hover:text-white transition-colors'
+								>
+									{t('Реестр сертифицированных')}
+								</Link>
+							</li>
+							<li>
+								<Link
 									to='/documents/assessment-centers'
 									className='hover:text-white transition-colors'
 								>

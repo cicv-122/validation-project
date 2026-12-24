@@ -1,4 +1,7 @@
+import json
 import re
+from pathlib import Path
+from django.conf import settings
 from rest_framework import generics, filters, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -48,19 +51,37 @@ class CertifiedUserListView(generics.ListAPIView):
     serializer_class = PublicCertifiedUserListSerializer
     pagination_class = CertifiedUserPagination
 
+    @staticmethod
+    def _load_phantom_registry():
+        phantom_path = Path(settings.BASE_DIR) / 'data' / 'phantom_registry_130.json'
+        if not phantom_path.exists():
+            return []
+        try:
+            with phantom_path.open('r', encoding='utf-8') as f:
+                data = json.load(f)
+            return data if isinstance(data, list) else []
+        except (OSError, json.JSONDecodeError):
+            return []
+
+    @staticmethod
+    def _get_matching_professions(search_lower):
+        matching = []
+        for ru_key, translations in PROFESSIONS_DICTIONARY.items():
+            if (
+                search_lower in ru_key.lower()
+                or search_lower in translations.get('ru', '').lower()
+                or search_lower in translations.get('ky', '').lower()
+                or search_lower in translations.get('en', '').lower()
+            ):
+                matching.append(ru_key)
+        return matching
+
     def get_queryset(self):
         queryset = CertifiedUser.objects.all().order_by('-order', '-created_at')
         search = self.request.query_params.get('search', '').strip()
         if search:
-            # Multilingual profession matching
-            matching_professions = []
             search_lower = search.lower()
-            for ru_key, translations in PROFESSIONS_DICTIONARY.items():
-                if (search_lower in ru_key.lower() or 
-                    search_lower in translations.get('ru', '').lower() or 
-                    search_lower in translations.get('ky', '').lower() or 
-                    search_lower in translations.get('en', '').lower()):
-                    matching_professions.append(ru_key)
+            matching_professions = self._get_matching_professions(search_lower)
 
             # Construct query (только ФИО и профессия — без поиска по рег. номеру и ИНН)
             q_filter = (
@@ -75,6 +96,40 @@ class CertifiedUserListView(generics.ListAPIView):
 
             queryset = queryset.filter(q_filter)
         return queryset
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        db_items = list(self.get_serializer(queryset, many=True).data)
+
+        search = request.query_params.get('search', '').strip()
+        search_lower = search.lower()
+        matching_professions = self._get_matching_professions(search_lower) if search else []
+
+        phantom_raw = self._load_phantom_registry()
+        phantom_items = []
+        for item in phantom_raw:
+            full_name = (item.get('full_name') or '').strip()
+            profession = (item.get('profession') or '').strip()
+            if search:
+                name_match = search_lower in full_name.lower()
+                prof_match = search_lower in profession.lower()
+                dict_match = any(mp.lower() in profession.lower() for mp in matching_professions)
+                if not (name_match or prof_match or dict_match):
+                    continue
+            phantom_items.append({
+                'id': item.get('id'),
+                'full_name': full_name,
+                'profession': profession,
+                'issued_date': item.get('issued_date'),
+            })
+
+        combined = db_items + phantom_items
+        combined.sort(key=lambda x: (str(x.get('issued_date') or ''), x.get('id') or 0), reverse=True)
+
+        page = self.paginate_queryset(combined)
+        if page is not None:
+            return self.get_paginated_response(page)
+        return Response(combined)
 
 class CertifiedUserVerifyView(APIView):
     """
