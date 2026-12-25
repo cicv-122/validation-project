@@ -68,50 +68,62 @@ export function NavDesktopMenu({
 
 	return (
 		<div className='hidden lg:flex lg:items-center lg:justify-between w-full gap-2'>
-			<div className='flex items-center gap-1'>
-				<Link to='/' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/'))}>
-					{t('Главная')}
-				</Link>
+			<div className='flex-1 grid grid-cols-6 items-center'>
+				<div className='flex justify-center'>
+					<Link to='/' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/'))}>
+						{t('Главная')}
+					</Link>
+				</div>
 
-				<NavDropdownMenu
-					label={t('Новости')}
-					isActive={isNewsActive}
-					isOpen={activeDropdown === 'news'}
-					onToggle={() => toggleDropdown('news')}
-					items={newsItems}
-					minWidthClass='min-w-[210px]'
-				/>
+				<div className='flex justify-center h-full'>
+					<NavDropdownMenu
+						label={t('Новости')}
+						isActive={isNewsActive}
+						isOpen={activeDropdown === 'news'}
+						onToggle={() => toggleDropdown('news')}
+						items={newsItems}
+						minWidthClass='min-w-[210px]'
+					/>
+				</div>
 
-				<NavDropdownMenu
-					label={t('О центре')}
-					isActive={isAboutActive}
-					isOpen={activeDropdown === 'about'}
-					onToggle={() => toggleDropdown('about')}
-					items={aboutItems}
-					minWidthClass='min-w-[250px]'
-				/>
+				<div className='flex justify-center h-full'>
+					<NavDropdownMenu
+						label={t('О центре')}
+						isActive={isAboutActive}
+						isOpen={activeDropdown === 'about'}
+						onToggle={() => toggleDropdown('about')}
+						items={aboutItems}
+						minWidthClass='min-w-[250px]'
+					/>
+				</div>
 
-				<NavDropdownMenu
-					label={t('База данных')}
-					isActive={isDbActive}
-					isOpen={activeDropdown === 'db'}
-					onToggle={() => toggleDropdown('db')}
-					items={dbItems}
-					minWidthClass='min-w-[270px]'
-				/>
+				<div className='flex justify-center h-full'>
+					<NavDropdownMenu
+						label={t('База данных')}
+						isActive={isDbActive}
+						isOpen={activeDropdown === 'db'}
+						onToggle={() => toggleDropdown('db')}
+						items={dbItems}
+						minWidthClass='min-w-[270px]'
+					/>
+				</div>
 
-				<NavDropdownMenu
-					label={t('Приёмная')}
-					isActive={isReceptionActive}
-					isOpen={activeDropdown === 'reception'}
-					onToggle={() => toggleDropdown('reception')}
-					items={receptionItems}
-					minWidthClass='min-w-[220px]'
-				/>
+				<div className='flex justify-center h-full'>
+					<NavDropdownMenu
+						label={t('Приёмная')}
+						isActive={isReceptionActive}
+						isOpen={activeDropdown === 'reception'}
+						onToggle={() => toggleDropdown('reception')}
+						items={receptionItems}
+						minWidthClass='min-w-[220px]'
+					/>
+				</div>
 
-				<Link to='/contacts' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/contacts'))}>
-					{t('Контакты')}
-				</Link>
+				<div className='flex justify-center'>
+					<Link to='/contacts' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/contacts'))}>
+						{t('Контакты')}
+					</Link>
+				</div>
 			</div>
 
 			<NavLanguageDropdown

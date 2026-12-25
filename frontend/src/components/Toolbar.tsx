@@ -37,8 +37,8 @@ export default function Toolbar() {
 						</div>
 
 						{/* Title */}
-						<div className='text-center flex-grow px-2 sm:px-4 min-w-0 min-h-[48px] sm:min-h-[76px] md:min-h-[88px] flex flex-col justify-center'>
-							<p className='text-xs sm:text-xl md:text-3xl font-extrabold text-[#283375] leading-tight mb-1 uppercase tracking-tight'>
+						<div className='text-center flex-grow px-2 sm:px-4 min-w-0 min-h-[56px] sm:min-h-[80px] md:h-[96px] flex flex-col justify-center'>
+							<p className='text-xs sm:text-xl md:text-[26px] lg:text-[28px] font-extrabold text-[#283375] leading-tight mb-1 uppercase tracking-tight'>
 								{t('Центр независимой сертификации и валидации')}
 							</p>
 							<p className='text-gray-600 font-bold text-[10px] sm:text-sm md:text-base leading-tight'>

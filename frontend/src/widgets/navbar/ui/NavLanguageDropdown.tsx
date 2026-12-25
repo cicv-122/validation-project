@@ -35,7 +35,7 @@ export function NavLanguageDropdown({
 				<button
 					type='button'
 					onClick={onToggle}
-					className='h-10 w-[134px] px-3 inline-flex items-center justify-between gap-1.5 rounded-xl text-white/95 hover:text-white hover:bg-white/10 transition-colors duration-150 font-semibold text-xs lg:text-sm cursor-pointer select-none border border-white/20 shadow-2xs'
+					className='h-10 w-[146px] px-3.5 inline-flex items-center justify-between gap-1.5 rounded-xl text-white/95 hover:text-white hover:bg-white/10 transition-colors duration-150 font-semibold text-xs lg:text-sm cursor-pointer select-none border border-white/20 shadow-2xs'
 					title={t('Сменить язык')}
 				>
 					<span className='inline-flex items-center gap-1.5 min-w-0'>
