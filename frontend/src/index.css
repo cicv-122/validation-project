@@ -6,6 +6,9 @@
 	:root {
 		--brand-blue: #283375;
 	}
+	html {
+		scrollbar-gutter: stable;
+	}
 	html, body {
 		overscroll-behavior: none;
 		overscroll-behavior-y: none;

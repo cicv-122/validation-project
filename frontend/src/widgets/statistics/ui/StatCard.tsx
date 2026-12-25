@@ -70,7 +70,7 @@ export default function StatCard({ item, isVisible, delay }: StatCardProps) {
 					<div className='w-2 h-2 rounded-full bg-gray-200 group-hover:bg-blue-500 transition-colors duration-300' />
 				</div>
 
-				<div className='text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2 group-hover:text-[#283375] transition-colors duration-300'>
+				<div className='text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2 group-hover:text-[#283375] transition-colors duration-300 tabular-nums'>
 					{item.prefix && <span className='text-gray-400 font-bold mr-0.5'>{item.prefix}</span>}
 					<span>{formattedCount}</span>
 					{item.suffix && (
@@ -78,7 +78,7 @@ export default function StatCard({ item, isVisible, delay }: StatCardProps) {
 					)}
 				</div>
 
-				<div className='text-sm text-gray-600 leading-snug font-normal'>
+				<div className='text-sm text-gray-600 leading-snug font-normal min-h-[2.75rem]'>
 					{t(item.descKey, item.defaultDesc || item.descKey)}
 				</div>
 			</div>
