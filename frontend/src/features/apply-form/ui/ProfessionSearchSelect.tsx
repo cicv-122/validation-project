@@ -107,7 +107,7 @@ export function ProfessionSearchSelect({
 	return (
 		<div className='relative' ref={containerRef}>
 			<label className='block text-sm font-semibold text-gray-800 mb-1.5 flex items-center justify-between gap-2 flex-wrap'>
-				<span>{t('Профессия по классификатору (ПКМ КР № 252)')} *</span>
+				<span>{t('Профессия')}</span>
 				{selectedProf?.okz_code ? (
 					<span className='text-xs font-mono font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200'>
 						✓ ОКЗ: {selectedProf.okz_code}
@@ -202,19 +202,19 @@ export function ProfessionSearchSelect({
 
 			{/* Если ничего не найдено в справочнике */}
 			{isOpenDropdown && searchQuery.trim().length >= 2 && professionsList.length === 0 && !isLoading && (
-				<div className='absolute left-0 right-0 z-30 mt-1.5 p-4 bg-red-50 border border-red-200 rounded-2xl shadow-xl space-y-2 text-left'>
+				<div className='absolute left-0 right-0 z-30 mt-1.5 p-4 bg-red-50 border border-red-200 rounded-2xl shadow-xl space-y-1.5 text-left'>
 					<p className='text-xs font-bold text-red-800'>
-						Профессия «{searchQuery.trim()}» отсутствует в официальном классификаторе (ПКМ КР № 252).
+						{t('По вашему запросу ничего не найдено.')}
 					</p>
 					<p className='text-xs text-red-700 leading-relaxed'>
-						Центр оказывает услуги валидации и сертификации <b>только по профессиям, включённым в утверждённый Перечень</b>. Попробуйте ввести более общее название (например: <i>Портной</i>, <i>Повар</i>, <i>Слесарь</i>, <i>Сварщик</i>) или свяжитесь с нами для консультации.
+						Услуги валидации и сертификации оказываются <b>только по профессиям из утверждённого перечня</b>. Попробуйте ввести другое название (например: <i>Повар</i>, <i>Портной</i>, <i>Слесарь</i>, <i>Сварщик</i>) или свяжитесь с нами для консультации.
 					</p>
 				</div>
 			)}
 
 			{hasUnselectedText && !isOpenDropdown && (
 				<div className='mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed'>
-					<b>Требуется выбор из списка:</b> нажмите на подходящую профессию из выпадающего списка классификатора. По профессиям, отсутствующим в классификаторе, услуги валидации и сертификации не оказываются.
+					<b>Выберите профессию из списка:</b> нажмите на подходящий вариант из выпадающего списка. Услуги валидации и сертификации оказываются только по профессиям из утверждённого перечня.
 				</div>
 			)}
 
