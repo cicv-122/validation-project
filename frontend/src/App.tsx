@@ -33,6 +33,7 @@ const StaffCandidateDossier = lazy(() => import('./pages/staff/StaffCandidateDos
 const StaffProfessionsPage = lazy(() => import('./pages/staff/StaffProfessionsPage'));
 const StaffExpertsPage = lazy(() => import('./pages/staff/StaffExpertsPage'));
 const StaffIndicatorsPage = lazy(() => import('./pages/staff/StaffIndicatorsPage'));
+const StaffConsultationsPage = lazy(() => import('./pages/staff/StaffConsultationsPage'));
 
 const LanguageRedirect = () => {
 	const location = useLocation();
@@ -65,6 +66,7 @@ function AppContent() {
 					<Route path='staff/professions' element={<StaffProfessionsPage />} />
 					<Route path='staff/experts' element={<StaffExpertsPage />} />
 					<Route path='staff/indicators' element={<StaffIndicatorsPage />} />
+					<Route path='staff/consultations' element={<StaffConsultationsPage />} />
 					<Route path='*' element={<NotFound />} />
 				</Routes>
 			</Suspense>

@@ -280,7 +280,7 @@ def notify_new_callback(callback_request) -> None:
         })
     second_row.append({
         'text': '📂 Кабинет',
-        'url': 'https://validation.kg/staff/dashboard?tab=consultations',
+        'url': 'https://validation.kg/staff/consultations',
     })
     inline_keyboard.append(second_row)
     reply_markup = {'inline_keyboard': inline_keyboard}

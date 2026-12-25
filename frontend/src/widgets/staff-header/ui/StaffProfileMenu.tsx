@@ -76,7 +76,7 @@ export const StaffProfileMenu: React.FC<StaffProfileMenuProps> = ({
 			<button
 				type='button'
 				onClick={() => setIsMenuOpen((prev) => !prev)}
-				className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer border ${
+				className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer border ${
 					isMenuOpen
 						? 'bg-slate-100 border-slate-300 text-[#283375] shadow-xs'
 						: 'border-slate-200/90 text-slate-600 hover:text-slate-900 hover:bg-slate-50 hover:border-slate-300 shadow-2xs'
@@ -87,6 +87,12 @@ export const StaffProfileMenu: React.FC<StaffProfileMenuProps> = ({
 				<svg className='w-5 h-5' viewBox='0 0 24 24' fill='currentColor'>
 					<path d='M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z' />
 				</svg>
+				{(profile?.stats?.callbacks_new || 0) > 0 && (
+					<span
+						className='absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white'
+						title={`Новых консультаций: ${profile?.stats?.callbacks_new}`}
+					/>
+				)}
 			</button>
 
 			{/* Выпадающее меню действий */}
@@ -147,6 +153,37 @@ export const StaffProfileMenu: React.FC<StaffProfileMenuProps> = ({
 							</div>
 						</button>
 					)}
+
+					{/* Заявки на консультацию */}
+					<button
+						type='button'
+						onClick={() => {
+							setIsMenuOpen(false);
+							navigate('/staff/consultations');
+						}}
+						className='w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#283375]/5 text-slate-800 transition-colors group cursor-pointer text-left mb-1'
+					>
+						<div className='w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
+							<svg className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+								<path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z' />
+							</svg>
+						</div>
+						<div className='flex-1 min-w-0'>
+							<div className='flex items-center justify-between gap-2'>
+								<span className='text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#283375]'>
+									Консультации
+								</span>
+								{(profile?.stats?.callbacks_new || 0) > 0 && (
+									<span className='px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700 whitespace-nowrap'>
+										{profile?.stats?.callbacks_new} новых
+									</span>
+								)}
+							</div>
+							<div className='text-[11px] text-slate-500'>
+								Заявки на обратный звонок с сайта
+							</div>
+						</div>
+					</button>
 
 					{/* Справочник утверждённых профессий */}
 					<button

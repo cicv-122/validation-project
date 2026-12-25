@@ -13,7 +13,6 @@ import { EditApplicationModal, CreateInPersonApplicationModal } from '../../feat
 import { DigitizationArchiveHero } from '../../widgets/digitization-stats';
 import { CertifiedSpecialistsTable } from '../../widgets/candidate-registry';
 import { ApplicationsQueueTable } from '../../widgets/assessment-queue';
-import StaffConsultationsPanel from './ui/StaffConsultationsPanel';
 import { useStaffDashboard, MAIN_TABS, MainTabType } from './model/useStaffDashboard';
 
 export default function StaffDashboard() {
@@ -88,7 +87,7 @@ export default function StaffDashboard() {
 			{/* ОСНОВНОЙ ПЕРЕКЛЮЧАТЕЛЬ: Электронная приёмная (заявки) VS Оцифровка архива (759 специалистов) */}
 			<div className="bg-white border-b border-slate-200">
 				<div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 py-3 sm:py-4">
+					<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 py-3 sm:py-4">
 						{MAIN_TABS.map((tab) => {
 							const isActive = activeMainTab === tab.id;
 							return (
@@ -107,19 +106,6 @@ export default function StaffDashboard() {
 											{tab.id === 'applications' && profile?.stats && (
 												<span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#283375]/10 text-[#283375] whitespace-nowrap shrink-0">
 													{profile.stats.total} заявок
-												</span>
-											)}
-											{tab.id === 'consultations' && profile?.stats && (
-												<span
-													className={`px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 ${
-														(profile.stats.callbacks_new || 0) > 0
-															? 'bg-red-100 text-red-700'
-															: 'bg-[#283375]/10 text-[#283375]'
-													}`}
-												>
-													{(profile.stats.callbacks_new || 0) > 0
-														? `${profile.stats.callbacks_new} новых`
-														: `${profile.stats.callbacks_total || 0} всего`}
 												</span>
 											)}
 											{tab.id === 'certified_registry' && profile?.stats && (
@@ -185,12 +171,7 @@ export default function StaffDashboard() {
 					</div>
 				)}
 
-				{/* ---------------- РЕЖИМ 2: КОНСУЛЬТАЦИИ ---------------- */}
-				{activeMainTab === 'consultations' && (
-					<StaffConsultationsPanel onStatsChanged={() => loadProfile(true)} />
-				)}
-
-				{/* ---------------- РЕЖИМ 3: АРХИВ ВЫДАННЫХ СЕРТИФИКАТОВ ---------------- */}
+				{/* ---------------- РЕЖИМ 2: АРХИВ ВЫДАННЫХ СЕРТИФИКАТОВ ---------------- */}
 				{activeMainTab === 'certified_registry' && (
 					<div className="space-y-6">
 						<DigitizationArchiveHero

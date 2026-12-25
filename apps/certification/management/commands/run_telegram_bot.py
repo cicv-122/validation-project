@@ -570,7 +570,7 @@ class Command(BaseCommand):
             row2 = []
             if digits:
                 row2.append({'text': '💬 WhatsApp', 'url': f'https://wa.me/{digits}'})
-            row2.append({'text': '📂 Консультации', 'url': 'https://validation.kg/staff/dashboard?tab=consultations'})
+            row2.append({'text': '📂 Консультации', 'url': 'https://validation.kg/staff/consultations'})
             new_buttons.append(row2)
 
             edit_message_text(chat_id, message_id, updated_text, reply_markup={'inline_keyboard': new_buttons})
