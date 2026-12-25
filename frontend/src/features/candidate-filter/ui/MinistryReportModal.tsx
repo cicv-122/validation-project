@@ -18,31 +18,40 @@ export const MinistryReportModal: React.FC<MinistryReportModalProps> = ({
 	if (!isOpen) return null;
 
 	return (
-		<div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto print:p-0 print:bg-white print:fixed print:inset-0">
-			<div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-100 print:shadow-none print:max-w-none print:max-h-none print:border-none print:rounded-none">
+		<div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto print:p-0 print:bg-white print:fixed print:inset-0">
+			<div className="bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[94vh] sm:max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-100 print:shadow-none print:max-w-none print:max-h-none print:border-none print:rounded-none">
 				{/* Шапка отчета */}
-				<div className="p-6 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4 print:bg-transparent print:border-b-2 print:border-slate-800">
-					<div className="space-y-1">
-						<div className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">
-							Кыргыз Республикасынын Агартуу министрлиги
+				<div className="p-4 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 print:bg-transparent print:border-b-2 print:border-slate-800">
+					<div className="space-y-1 min-w-0 flex-1">
+						<div className="flex items-start justify-between gap-2">
+							<div className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+								Кыргыз Республикасынын Агартуу министрлиги
+							</div>
+							<button
+								type="button"
+								onClick={onClose}
+								className="sm:hidden w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center shadow-xs cursor-pointer shrink-0 print:hidden"
+							>
+								✕
+							</button>
 						</div>
-						<div className="text-xs font-black text-slate-700 uppercase tracking-wider">
+						<div className="text-[11px] sm:text-xs font-black text-slate-700 uppercase tracking-wider">
 							Министерство просвещения Кыргызской Республики (МП КР)
 						</div>
-						<h2 className="text-lg sm:text-xl font-black text-[#283375] print:text-black">
+						<h2 className="text-base sm:text-xl font-black text-[#283375] print:text-black">
 							Сводная ведомость Электронной приёмной ЦНСВ
 						</h2>
 						<div className="text-[11px] text-slate-500">
 							По состоянию на: <b>{new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</b> • Ответственный: <b>{profile?.full_name}</b> ({profile?.role_display})
 						</div>
 					</div>
-					<div className="flex items-center gap-2 print:hidden">
+					<div className="flex items-center gap-2 print:hidden shrink-0">
 						<button
 							type="button"
 							onClick={() => window.print()}
-							className="px-3.5 py-2 rounded-xl bg-[#283375] hover:bg-[#1e265c] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+							className="w-full sm:w-auto justify-center whitespace-nowrap px-3.5 py-2 rounded-xl bg-[#283375] hover:bg-[#1e265c] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
 						>
-							<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
 							</svg>
 							<span>Печать (PDF)</span>
@@ -50,7 +59,7 @@ export const MinistryReportModal: React.FC<MinistryReportModalProps> = ({
 						<button
 							type="button"
 							onClick={onClose}
-							className="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center shadow-xs cursor-pointer"
+							className="hidden sm:flex w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-slate-700 items-center justify-center shadow-xs cursor-pointer"
 						>
 							✕
 						</button>
@@ -58,7 +67,7 @@ export const MinistryReportModal: React.FC<MinistryReportModalProps> = ({
 				</div>
 
 				{/* Содержимое отчета */}
-				<div className="p-6 overflow-y-auto space-y-6 flex-1 print:overflow-visible print:p-2">
+				<div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6 flex-1 print:overflow-visible print:p-2">
 					{/* Ключевые показатели цифровой приемной */}
 					<div className="grid grid-cols-2 sm:grid-cols-4 gap-3 print:grid-cols-4">
 						<div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center">

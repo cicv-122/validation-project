@@ -44,7 +44,7 @@ export function Navbar() {
 						/>
 
 						{/* Mobile hamburger button */}
-						<div className='absolute right-0 top-0 h-14 flex items-center sm:hidden'>
+						<div className='absolute right-0 top-0 h-14 flex items-center lg:hidden'>
 							<button
 								onClick={() => setIsOpen((prev) => !prev)}
 								className='inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-white/10 focus:outline-none'

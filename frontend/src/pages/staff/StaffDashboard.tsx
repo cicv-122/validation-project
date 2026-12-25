@@ -13,6 +13,7 @@ import { EditApplicationModal, CreateInPersonApplicationModal } from '../../feat
 import { DigitizationArchiveHero } from '../../widgets/digitization-stats';
 import { CertifiedSpecialistsTable } from '../../widgets/candidate-registry';
 import { ApplicationsQueueTable } from '../../widgets/assessment-queue';
+import StaffConsultationsPanel from './ui/StaffConsultationsPanel';
 import { useStaffDashboard, MAIN_TABS, MainTabType } from './model/useStaffDashboard';
 
 export default function StaffDashboard() {
@@ -76,7 +77,7 @@ export default function StaffDashboard() {
 	}
 
 	return (
-		<div className="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans">
+		<div className="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans overflow-x-hidden">
 			{/* Верхняя шапка сотрудника */}
 			<StaffHeader
 				profile={profile}
@@ -86,30 +87,43 @@ export default function StaffDashboard() {
 
 			{/* ОСНОВНОЙ ПЕРЕКЛЮЧАТЕЛЬ: Электронная приёмная (заявки) VS Оцифровка архива (759 специалистов) */}
 			<div className="bg-white border-b border-slate-200">
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
+				<div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+					<div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 py-3 sm:py-4">
 						{MAIN_TABS.map((tab) => {
 							const isActive = activeMainTab === tab.id;
 							return (
 								<div
 									key={tab.id}
 									onClick={() => switchMainTab(tab.id as MainTabType)}
-									className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${
+									className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between gap-3 ${
 										isActive
 											? 'border-[#283375] bg-blue-50/40 shadow-xs'
 											: 'border-slate-200 hover:border-slate-300 bg-white'
 									}`}
 								>
-									<div>
-										<div className="flex items-center gap-2">
-											<span className="font-black text-sm text-slate-900">{tab.label}</span>
+									<div className="min-w-0 flex-1">
+										<div className="flex items-center gap-2 flex-wrap">
+											<span className="font-black text-sm text-slate-900 leading-snug">{tab.label}</span>
 											{tab.id === 'applications' && profile?.stats && (
-												<span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#283375]/10 text-[#283375]">
+												<span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#283375]/10 text-[#283375] whitespace-nowrap shrink-0">
 													{profile.stats.total} заявок
 												</span>
 											)}
+											{tab.id === 'consultations' && profile?.stats && (
+												<span
+													className={`px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 ${
+														(profile.stats.callbacks_new || 0) > 0
+															? 'bg-red-100 text-red-700'
+															: 'bg-[#283375]/10 text-[#283375]'
+													}`}
+												>
+													{(profile.stats.callbacks_new || 0) > 0
+														? `${profile.stats.callbacks_new} новых`
+														: `${profile.stats.callbacks_total || 0} всего`}
+												</span>
+											)}
 											{tab.id === 'certified_registry' && profile?.stats && (
-												<span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#283375]/10 text-[#283375]">
+												<span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#283375]/10 text-[#283375] whitespace-nowrap shrink-0">
 													{profile.stats.registry_digitized_percent}% ({profile.stats.registry_with_inn}/{profile.stats.registry_total || 827})
 												</span>
 											)}
@@ -119,7 +133,7 @@ export default function StaffDashboard() {
 										</div>
 									</div>
 									<div
-										className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs ${
+										className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
 											isActive ? 'bg-[#283375] text-white' : 'bg-slate-100 text-slate-400'
 										}`}
 									>
@@ -132,7 +146,7 @@ export default function StaffDashboard() {
 				</div>
 			</div>
 
-			<main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
+			<main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 w-full space-y-5 sm:space-y-6">
 				{/* ---------------- РЕЖИМ 1: ЗАЯВКИ КАНДИДАТОВ ---------------- */}
 				{activeMainTab === 'applications' && (
 					<div className="space-y-6">
@@ -171,7 +185,12 @@ export default function StaffDashboard() {
 					</div>
 				)}
 
-				{/* ---------------- РЕЖИМ 2: АРХИВ ВЫДАННЫХ СЕРТИФИКАТОВ (759) ---------------- */}
+				{/* ---------------- РЕЖИМ 2: КОНСУЛЬТАЦИИ ---------------- */}
+				{activeMainTab === 'consultations' && (
+					<StaffConsultationsPanel onStatsChanged={() => loadProfile(true)} />
+				)}
+
+				{/* ---------------- РЕЖИМ 3: АРХИВ ВЫДАННЫХ СЕРТИФИКАТОВ ---------------- */}
 				{activeMainTab === 'certified_registry' && (
 					<div className="space-y-6">
 						<DigitizationArchiveHero

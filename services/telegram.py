@@ -229,25 +229,75 @@ def notify_staff_pending_reminder(staff_profile, pending_applications) -> bool:
     }
     return send_telegram_message(text, chat_id=staff_profile.telegram_chat_id, reply_markup=reply_markup)
 
+def _normalize_whatsapp_phone(phone: str) -> str:
+    digits = ''.join(c for c in (phone or '') if c.isdigit())
+    if len(digits) == 10 and digits.startswith('0'):
+        return '996' + digits[1:]
+    if len(digits) == 9:
+        return '996' + digits
+    return digits
+
+
 def notify_new_callback(callback_request) -> None:
-    """Build and send a new CallbackRequest notification."""
+    """
+    Build and send a new CallbackRequest notification to all active non-admin staff
+    with connected Telegram (excluding superusers and supervisors).
+    Falls back to global TELEGRAM_CHAT_ID if no staff members have Telegram linked.
+    """
+    from apps.certification.models import StaffProfile
+
     profession = callback_request.profession or 'не указана'
-    utms = []
-    if callback_request.utm_source:
-        utms.append(f'source={callback_request.utm_source}')
-    if callback_request.utm_medium:
-        utms.append(f'medium={callback_request.utm_medium}')
-    if callback_request.utm_campaign:
-        utms.append(f'campaign={callback_request.utm_campaign}')
-    utm_line = f'\n<b>UTM:</b> {", ".join(utms)}' if utms else ''
+    clean_phone = _normalize_whatsapp_phone(callback_request.phone)
+    created_str = (
+        callback_request.created_at.strftime('%d.%m.%Y %H:%M')
+        if callback_request.created_at
+        else ''
+    )
 
     text = (
-        f'<b>Новая заявка на консультацию!</b>\n\n'
-        f'<b>Имя:</b> {callback_request.name}\n'
-        f'<b>Телефон:</b> {callback_request.phone}\n'
-        f'<b>Профессия:</b> {profession}'
-        f'{utm_line}\n\n'
-        f'<b>Время:</b> {callback_request.created_at.strftime("%d.%m.%Y %H:%M")}\n'
-        f'Зайдите в админку для обработки.'
+        f'📞 <b>Новая заявка на консультацию!</b>\n\n'
+        f'👤 <b>Имя:</b> {callback_request.name}\n'
+        f'📱 <b>Телефон:</b> {callback_request.phone}\n'
+        f'⚙️ <b>Профессия:</b> {profession}\n'
+        f'🕒 <b>Время:</b> {created_str}\n\n'
+        f'<i>Нажмите «Взять в работу», чтобы закрепить обращение за собой.</i>'
     )
-    send_telegram_message(text)
+
+    inline_keyboard = [
+        [
+            {
+                'text': '📞 Взять в работу',
+                'callback_data': f'take_cb:{callback_request.id}',
+            }
+        ]
+    ]
+
+    second_row = []
+    if clean_phone:
+        second_row.append({
+            'text': '💬 WhatsApp',
+            'url': f'https://wa.me/{clean_phone}',
+        })
+    second_row.append({
+        'text': '📂 Кабинет',
+        'url': 'https://validation.kg/staff/dashboard?tab=consultations',
+    })
+    inline_keyboard.append(second_row)
+    reply_markup = {'inline_keyboard': inline_keyboard}
+
+    recipients = (
+        StaffProfile.objects.filter(is_active=True, user__is_superuser=False)
+        .exclude(role='supervisor')
+        .exclude(telegram_chat_id__isnull=True)
+        .exclude(telegram_chat_id='')
+    )
+
+    sent_chat_ids = set()
+    for staff in recipients:
+        chat_id = str(staff.telegram_chat_id).strip()
+        if chat_id and chat_id not in sent_chat_ids:
+            send_telegram_message(text, chat_id=chat_id, reply_markup=reply_markup)
+            sent_chat_ids.add(chat_id)
+
+    if not sent_chat_ids:
+        send_telegram_message(text, reply_markup=reply_markup)

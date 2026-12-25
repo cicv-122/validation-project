@@ -171,7 +171,7 @@ export default function StaffCandidateDossier() {
 	}
 
 	return (
-		<div className='min-h-screen bg-slate-100/70 text-slate-800 pb-20'>
+		<div className='min-h-screen bg-slate-100/70 text-slate-800 pb-20 overflow-x-hidden'>
 			<StaffHeader
 				profile={profile}
 				isDossier={true}

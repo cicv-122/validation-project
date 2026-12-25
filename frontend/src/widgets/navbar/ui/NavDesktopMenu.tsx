@@ -51,61 +51,68 @@ export function NavDesktopMenu({
 		{ to: '/documents/experts', label: t('База данных экспертов'), isActive: location.pathname === '/documents/experts' },
 	];
 
+	const receptionItems = [
+		{ to: '/apply', label: t('Подать заявку'), isActive: isActive('/apply') },
+		{ to: '/apply/status', label: t('Статус заявки'), isActive: isActive('/apply/status') },
+		{
+			label: t('Консультация'),
+			isActive: isCallbackOpen,
+			onClick: () => {
+				setActiveDropdown(null);
+				setIsCallbackOpen(true);
+			},
+		},
+	];
+
+	const isReceptionActive = isActive('/apply') || isActive('/apply/status') || isCallbackOpen;
+
 	return (
-		<div className='hidden sm:flex sm:items-center sm:justify-center sm:space-x-0.5 w-full'>
-			<Link to='/' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/'))}>
-				{t('Главная')}
-			</Link>
+		<div className='hidden lg:flex lg:items-center lg:justify-between w-full gap-2'>
+			<div className='flex items-center gap-1'>
+				<Link to='/' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/'))}>
+					{t('Главная')}
+				</Link>
 
-			<NavDropdownMenu
-				label={t('Новости')}
-				isActive={isNewsActive}
-				isOpen={activeDropdown === 'news'}
-				onToggle={() => toggleDropdown('news')}
-				items={newsItems}
-				minWidthClass='min-w-[210px]'
-			/>
+				<NavDropdownMenu
+					label={t('Новости')}
+					isActive={isNewsActive}
+					isOpen={activeDropdown === 'news'}
+					onToggle={() => toggleDropdown('news')}
+					items={newsItems}
+					minWidthClass='min-w-[210px]'
+				/>
 
-			<NavDropdownMenu
-				label={t('О центре')}
-				isActive={isAboutActive}
-				isOpen={activeDropdown === 'about'}
-				onToggle={() => toggleDropdown('about')}
-				items={aboutItems}
-				minWidthClass='min-w-[250px]'
-			/>
+				<NavDropdownMenu
+					label={t('О центре')}
+					isActive={isAboutActive}
+					isOpen={activeDropdown === 'about'}
+					onToggle={() => toggleDropdown('about')}
+					items={aboutItems}
+					minWidthClass='min-w-[250px]'
+				/>
 
-			<NavDropdownMenu
-				label={t('База данных')}
-				isActive={isDbActive}
-				isOpen={activeDropdown === 'db'}
-				onToggle={() => toggleDropdown('db')}
-				items={dbItems}
-				minWidthClass='min-w-[270px]'
-			/>
+				<NavDropdownMenu
+					label={t('База данных')}
+					isActive={isDbActive}
+					isOpen={activeDropdown === 'db'}
+					onToggle={() => toggleDropdown('db')}
+					items={dbItems}
+					minWidthClass='min-w-[270px]'
+				/>
 
-			<Link to='/apply' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/apply'))}>
-				{t('Электронная приемная')}
-			</Link>
+				<NavDropdownMenu
+					label={t('Приёмная')}
+					isActive={isReceptionActive}
+					isOpen={activeDropdown === 'reception'}
+					onToggle={() => toggleDropdown('reception')}
+					items={receptionItems}
+					minWidthClass='min-w-[220px]'
+				/>
 
-			<Link to='/apply/status' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/apply/status'))}>
-				{t('Статус заявки')}
-			</Link>
-
-			<button
-				type='button'
-				onClick={() => {
-					setActiveDropdown(null);
-					setIsCallbackOpen(true);
-				}}
-				className={desktopLinkClass(isCallbackOpen)}
-			>
-				{t('Консультация')}
-			</button>
-
-			<Link to='/contacts' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/contacts'))}>
-				{t('Контакты')}
-			</Link>
+				<Link to='/contacts' onClick={() => setActiveDropdown(null)} className={desktopLinkClass(isActive('/contacts'))}>
+					{t('Контакты')}
+				</Link>
+			</div>
 
 			<NavLanguageDropdown
 				isOpen={isLangOpen}

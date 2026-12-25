@@ -44,6 +44,7 @@ export default function StepProfession({
 			<div className='space-y-6'>
 				<ProfessionSearchSelect
 					value={form.profession}
+					isSelectedFromCatalog={Boolean(form.profession_id)}
 					onChange={(val) => {
 						onChange({ target: { name: 'profession', value: val } } as any);
 					}}

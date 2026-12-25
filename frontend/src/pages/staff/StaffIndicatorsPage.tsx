@@ -42,7 +42,7 @@ export default function StaffIndicatorsPage() {
 	const m = indicators?.metrics;
 
 	return (
-		<div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+		<div className="min-h-screen bg-slate-50 flex flex-col font-sans overflow-x-hidden">
 			{/* Шапка кабинета сотрудника */}
 			<StaffHeader profile={profile} />
 

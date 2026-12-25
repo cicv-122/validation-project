@@ -42,7 +42,39 @@ export interface StaffProfile {
 		registry_with_inn: number;
 		registry_without_inn: number;
 		registry_digitized_percent: number;
+		// Консультации (не смешиваются с основными заявками)
+		callbacks_new?: number;
+		callbacks_total?: number;
 	};
+}
+
+export type StaffCallbackStatus = 'new' | 'in_progress' | 'completed' | 'rejected';
+
+export interface StaffCallbackItem {
+	id: number;
+	name: string;
+	phone: string;
+	profession: string;
+	status: StaffCallbackStatus;
+	status_display: string;
+	assigned_to_id: number | null;
+	assigned_to_name: string;
+	contacted_at: string | null;
+	manager_note: string;
+	utm_source: string;
+	created_at: string;
+	updated_at: string;
+}
+
+export interface StaffCallbacksResponse {
+	counts: {
+		total: number;
+		new: number;
+		in_progress: number;
+		completed: number;
+		rejected: number;
+	};
+	results: StaffCallbackItem[];
 }
 
 export interface StaffApplicationDocument {

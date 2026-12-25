@@ -29,6 +29,8 @@ from apps.certification.api.staff_views import (
     StaffExpertDetailManageView,
     StaffExpertsRenameOrganizationView,
     StaffIndicators2026View,
+    StaffCallbacksListView,
+    StaffCallbackUpdateView,
 )
 
 urlpatterns = [
@@ -57,6 +59,8 @@ urlpatterns = [
     path('staff/experts/rename-organization/', StaffExpertsRenameOrganizationView.as_view(), name='staff-experts-rename-org'),
     path('staff/experts/<int:expert_id>/', StaffExpertDetailManageView.as_view(), name='staff-expert-detail-manage'),
     path('staff/indicators-2026/', StaffIndicators2026View.as_view(), name='staff-indicators-2026'),
+    path('staff/callbacks/', StaffCallbacksListView.as_view(), name='staff-callbacks-list'),
+    path('staff/callbacks/<int:pk>/', StaffCallbackUpdateView.as_view(), name='staff-callback-update'),
 
     # Управление архивом сертифицированных специалистов (Реестр)
     path('staff/certified-users/clusters/', StaffCertifiedUserClustersView.as_view(), name='staff-certified-users-clusters'),

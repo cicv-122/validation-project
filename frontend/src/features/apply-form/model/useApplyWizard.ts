@@ -42,6 +42,13 @@ export function useApplyWizard() {
 		setValidationError(null);
 		if (type === 'checkbox') {
 			setForm((prev) => ({ ...prev, [name]: (e.target as HTMLInputElement).checked }));
+		} else if (name === 'profession') {
+			setForm((prev) => ({
+				...prev,
+				profession: value,
+				profession_id: undefined,
+				specialization_id: undefined,
+			}));
 		} else {
 			setForm((prev) => ({ ...prev, [name]: value }));
 		}
@@ -75,12 +82,23 @@ export function useApplyWizard() {
 		}));
 	};
 
-	const handleDocAdd = (file: File, doc_type: string) => {
-		if (!file) return;
+	const handleDocAdd = (fileOrFiles: File | File[], doc_type: string) => {
+		const files = Array.isArray(fileOrFiles) ? fileOrFiles : [fileOrFiles];
+		const validFiles = files.filter(Boolean);
+		if (validFiles.length === 0) return;
+
 		setDocuments((prev) => {
-			const filtered = prev.filter((d) => d.doc_type !== doc_type);
-			return [...filtered, { file, doc_type, description: '' }];
+			if (doc_type === 'photo') {
+				const filtered = prev.filter((d) => d.doc_type !== 'photo');
+				return [...filtered, { file: validFiles[0], doc_type, description: '' }];
+			}
+			const additions = validFiles.map((file) => ({ file, doc_type, description: '' }));
+			return [...prev, ...additions];
 		});
+	};
+
+	const handleDocRemove = (docIndex: number) => {
+		setDocuments((prev) => prev.filter((_, idx) => idx !== docIndex));
 	};
 
 	const validateForm = () => {
@@ -126,8 +144,13 @@ export function useApplyWizard() {
 		if (!form.phone.trim()) {
 			return { isValid: false, stepIndex: 0, error: 'Укажите номер телефона для связи (Шаг 1)' };
 		}
-		if (!form.profession.trim()) {
-			return { isValid: false, stepIndex: 1, error: 'Укажите вашу профессию (Шаг 2)' };
+		if (!form.profession.trim() || !form.profession_id) {
+			return {
+				isValid: false,
+				stepIndex: 1,
+				error:
+					'Выберите профессию из официального классификатора (Перечень ПКМ КР № 252). По профессиям, отсутствующим в классификаторе, услуги валидации и сертификации не оказываются (Шаг 2)',
+			};
 		}
 		if (!form.data_consent) {
 			return { isValid: false, stepIndex: 3, error: 'Необходимо подтвердить согласие на обработку данных (Шаг 4)' };
@@ -136,6 +159,12 @@ export function useApplyWizard() {
 	};
 
 	const handleNext = () => {
+		if (step === 1 && (!form.profession.trim() || !form.profession_id)) {
+			setValidationError(
+				'Выберите профессию из выпадающего списка официального классификатора (ПКМ КР № 252). По профессиям вне классификатора услуги не оказываются.'
+			);
+			return;
+		}
 		setValidationError(null);
 		setStep((s) => Math.min(STEPS.length - 1, s + 1));
 	};
@@ -211,6 +240,7 @@ export function useApplyWizard() {
 		handleSelectProfession,
 		handleSelectSpecialization,
 		handleDocAdd,
+		handleDocRemove,
 		handleNext,
 		handlePrev,
 		handleSubmit,

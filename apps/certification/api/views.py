@@ -17,6 +17,7 @@ from apps.certification.models import (
     Profession,
     StaffProfile,
 )
+from apps.certification.profession_search import filter_and_rank_professions
 from apps.certification.api.serializers import (
     CertificationApplicationSerializer,
     ApplicationDocumentSerializer,
@@ -43,26 +44,18 @@ class ProfessionListView(APIView):
         if active:
             qs = qs.filter(is_active=True)
 
-        if q:
-            # Note: SQLite LIKE is case-sensitive for non-ASCII characters; query both lower, title and upper variants
-            q_lower = q.lower()
-            q_title = q.title()
-            q_upper = q.upper()
-
-            qs = qs.filter(
-                Q(name_ru__icontains=q_lower) | Q(name_ru__icontains=q_title) | Q(name_ru__icontains=q_upper) |
-                Q(name_ky__icontains=q_lower) | Q(name_ky__icontains=q_title) | Q(name_ky__icontains=q_upper) |
-                Q(okz_code__icontains=q) |
-                Q(section__icontains=q_lower) | Q(section__icontains=q_title)
-            )
-
-        # Ordering
+        # Ordering (default alphabetical when query is empty)
         if lang == 'ky':
             qs = qs.order_by('name_ky', 'name_ru')
         else:
             qs = qs.order_by('name_ru')
 
-        serializer = ProfessionSerializer(qs, many=True)
+        if q:
+            results = filter_and_rank_professions(qs, q, lang=lang)
+        else:
+            results = qs
+
+        serializer = ProfessionSerializer(results, many=True)
         return Response(serializer.data)
 
 

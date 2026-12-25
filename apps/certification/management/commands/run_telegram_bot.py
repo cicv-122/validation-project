@@ -10,7 +10,7 @@ import urllib.parse
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 from django.db.models import Q
-from apps.certification.models import StaffProfile, CertificationApplication
+from apps.certification.models import StaffProfile, CertificationApplication, CallbackRequest
 from apps.document.models import CertifiedUser
 from services.telegram import (
     get_bot_token,
@@ -522,5 +522,58 @@ class Command(BaseCommand):
 
             edit_message_text(chat_id, message_id, updated_text, reply_markup={'inline_keyboard': new_buttons})
 
+        elif data.startswith('take_cb:'):
+            cb_id = data.replace('take_cb:', '').strip()
+            staff = StaffProfile.objects.select_related('user').filter(telegram_chat_id=chat_id, is_active=True).first()
+
+            if not staff:
+                answer_callback_query(query_id, text="Ошибка: ваш Telegram не привязан к профилю сотрудника!", show_alert=True)
+                return
+
+            try:
+                cb = CallbackRequest.objects.select_related('assigned_to', 'assigned_to__staff_profile').get(id=int(cb_id))
+            except (CallbackRequest.DoesNotExist, ValueError):
+                answer_callback_query(query_id, text="Заявка на консультацию не найдена.", show_alert=True)
+                return
+
+            if cb.status != 'new':
+                owner = ''
+                if cb.assigned_to:
+                    sp = getattr(cb.assigned_to, 'staff_profile', None)
+                    owner = f" ({sp.full_name})" if sp and sp.full_name else ''
+                answer_callback_query(query_id, text=f"Уже в статусе «{cb.get_status_display()}»{owner}.", show_alert=True)
+                return
+
+            cb.status = 'in_progress'
+            cb.assigned_to = staff.user
+            cb.contacted_at = timezone.now()
+            cb.save(update_fields=['status', 'assigned_to', 'contacted_at', 'updated_at'])
+
+            answer_callback_query(query_id, text="✓ Консультация взята в работу!")
+
+            digits = ''.join(c for c in (cb.phone or '') if c.isdigit())
+            if len(digits) == 10 and digits.startswith('0'):
+                digits = '996' + digits[1:]
+            elif len(digits) == 9:
+                digits = '996' + digits
+
+            updated_text = (
+                f"{current_text}\n\n"
+                f"✅ <b>Взято в работу:</b> {staff.full_name} в {timezone.now().strftime('%H:%M %d.%m.%Y')}"
+            )
+
+            new_buttons = [
+                [
+                    {'text': '✅ В работе', 'callback_data': 'already_taken'}
+                ]
+            ]
+            row2 = []
+            if digits:
+                row2.append({'text': '💬 WhatsApp', 'url': f'https://wa.me/{digits}'})
+            row2.append({'text': '📂 Консультации', 'url': 'https://validation.kg/staff/dashboard?tab=consultations'})
+            new_buttons.append(row2)
+
+            edit_message_text(chat_id, message_id, updated_text, reply_markup={'inline_keyboard': new_buttons})
+
         elif data == 'already_taken':
-            answer_callback_query(query_id, text="Заявка уже находится на рассмотрении.")
+            answer_callback_query(query_id, text="Заявка уже находится в работе.")

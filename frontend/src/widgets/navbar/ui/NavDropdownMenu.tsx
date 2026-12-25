@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 
 export interface NavDropdownItemConfig {
-	to: string;
+	to?: string;
+	onClick?: () => void;
 	label: string;
 	isActive: boolean;
 }
@@ -63,15 +64,26 @@ export function NavDropdownMenu({
 						className='shadow-2xl p-1.5 border border-blue-700/60 rounded-2xl overflow-hidden space-y-1'
 						style={{ backgroundColor: '#283375' }}
 					>
-						{items.map((item) => (
-							<Link
-								key={item.to}
-								to={item.to}
-								className={dropdownItemClass(item.isActive)}
-							>
-								<span>{item.label}</span>
-							</Link>
-						))}
+						{items.map((item) =>
+							item.to ? (
+								<Link
+									key={item.to}
+									to={item.to}
+									className={dropdownItemClass(item.isActive)}
+								>
+									<span>{item.label}</span>
+								</Link>
+							) : (
+								<button
+									key={item.label}
+									type='button'
+									onClick={item.onClick}
+									className={`w-full text-left ${dropdownItemClass(item.isActive)}`}
+								>
+									<span>{item.label}</span>
+								</button>
+							)
+						)}
 					</div>
 				</div>
 			)}

@@ -29,6 +29,7 @@ export const ApplyStepCard: React.FC<ApplyStepCardProps> = ({ wizard }) => {
 		handleSelectProfession,
 		handleSelectSpecialization,
 		handleDocAdd,
+		handleDocRemove,
 		handleNext,
 		handlePrev,
 		handleSubmit,
@@ -83,7 +84,13 @@ export const ApplyStepCard: React.FC<ApplyStepCardProps> = ({ wizard }) => {
 						onSelectSpecialization={handleSelectSpecialization}
 					/>
 				)}
-				{step === 2 && <StepDocuments documents={documents} onDocAdd={handleDocAdd} />}
+				{step === 2 && (
+					<StepDocuments
+						documents={documents}
+						onDocAdd={handleDocAdd}
+						onDocRemove={handleDocRemove}
+					/>
+				)}
 				{step === 3 && (
 					<StepConfirm
 						form={form}

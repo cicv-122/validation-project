@@ -34,12 +34,12 @@ export const StaffProfileMenu: React.FC<StaffProfileMenuProps> = ({
 	return (
 		<div
 			ref={menuRef}
-			className='relative flex items-center justify-end gap-2 sm:gap-3 border-t md:border-t-0 pt-2 md:pt-0 border-slate-100 flex-shrink-0'
+			className='relative flex items-center justify-between md:justify-end gap-2 sm:gap-3 border-t md:border-t-0 pt-2 md:pt-0 border-slate-100 w-full md:w-auto min-w-0'
 		>
 			{/* Карточка сотрудника (Аватар, ФИО, Роль, Онлайн) */}
 			<div
 				onClick={() => setIsMenuOpen((prev) => !prev)}
-				className='flex items-center gap-2.5 cursor-pointer select-none group'
+				className='flex items-center gap-2.5 cursor-pointer select-none group min-w-0 flex-1 md:flex-initial'
 				title='Меню профиля'
 			>
 				<div className='w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#283375] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-2xs relative flex-shrink-0 group-hover:ring-2 group-hover:ring-[#283375]/30 transition-all'>
@@ -49,12 +49,12 @@ export const StaffProfileMenu: React.FC<StaffProfileMenuProps> = ({
 						title='В сети'
 					/>
 				</div>
-				<div className='text-left'>
-					<div className='text-xs sm:text-sm font-bold text-slate-900 leading-tight whitespace-nowrap group-hover:text-[#283375] transition-colors'>
+				<div className='text-left min-w-0 flex-1'>
+					<div className='text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate group-hover:text-[#283375] transition-colors'>
 						{profile?.full_name || profile?.username || 'Сотрудник'}
 					</div>
-					<div className='flex items-center gap-1.5 mt-0.5'>
-						<span className='text-[11px] font-medium text-slate-500 whitespace-nowrap'>
+					<div className='flex items-center gap-1.5 mt-0.5 flex-wrap'>
+						<span className='text-[11px] font-medium text-slate-500 truncate max-w-[160px] sm:max-w-none'>
 							{profile?.role_display || 'Сотрудник / Координатор'}
 						</span>
 						<span className='text-[9px] font-extrabold bg-slate-100 text-[#283375] px-1.5 py-0.2 rounded-full border border-slate-200 whitespace-nowrap'>

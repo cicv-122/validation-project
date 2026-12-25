@@ -19,9 +19,9 @@ export const DigitizationArchiveHero: React.FC<DigitizationArchiveHeroProps> = (
 	return (
 		<div className="space-y-4">
 			{/* Баннер оцифровки архива */}
-			<div className="bg-gradient-to-r from-[#1b2559] via-[#283375] to-[#1e3a8a] text-white p-6 sm:p-7 rounded-3xl shadow-lg border border-blue-900/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+			<div className="bg-gradient-to-r from-[#1b2559] via-[#283375] to-[#1e3a8a] text-white p-5 sm:p-7 rounded-3xl shadow-lg border border-blue-900/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6">
 				<div className="space-y-2 max-w-xl">
-					<div className="flex items-center gap-2">
+					<div className="flex items-center gap-2 flex-wrap">
 						<span className="px-2.5 py-0.5 rounded-full bg-white/15 text-blue-100 text-[10px] font-extrabold uppercase tracking-wider border border-white/10">
 							Государственный архив
 						</span>

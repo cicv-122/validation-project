@@ -83,6 +83,11 @@ class StaffProfileSerializer(serializers.ModelSerializer):
         online_count = qs.filter(status='submitted', origin='online').count()
         in_person_count = qs.filter(status='submitted', origin='in_person').count()
 
+        # Статистика заявок на консультацию (отдельно от основных заявок)
+        from apps.certification.models import CallbackRequest
+        callbacks_new = CallbackRequest.objects.filter(status='new').count()
+        callbacks_total = CallbackRequest.objects.count()
+
         return {
             'total': qs.count(),
             'submitted': qs.filter(status='submitted').count(),
@@ -103,6 +108,9 @@ class StaffProfileSerializer(serializers.ModelSerializer):
             'registry_with_inn': with_inn_count,
             'registry_without_inn': without_inn_count,
             'registry_digitized_percent': digitized_percent,
+            # Консультации (не смешиваются с основными заявками)
+            'callbacks_new': callbacks_new,
+            'callbacks_total': callbacks_total,
         }
 
 

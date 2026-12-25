@@ -177,17 +177,132 @@ export const ApplicationsQueueTable: React.FC<ApplicationsQueueTableProps> = ({
 						) : null}
 					</div>
 				) : (
-					<div className="overflow-x-auto">
-						<table className="w-full text-left text-xs">
+					<>
+						{/* Мобильный вид: удобные карточки без горизонтального скролла */}
+						<div className="md:hidden divide-y divide-slate-100">
+							{applications.map((app) => {
+								const rawPhone = app.phone || '';
+								const rawWhatsapp = app.whatsapp || '';
+								const cleanPhone = rawWhatsapp.replace(/[^0-9]/g, '') || rawPhone.replace(/[^0-9]/g, '');
+
+								return (
+									<div key={app.id} className="p-4 space-y-3 bg-white active:bg-slate-50/80 transition-colors">
+										{/* Верх: рег. номер + статус */}
+										<div className="flex items-center justify-between gap-2">
+											<div className="flex items-center gap-2 min-w-0">
+												<span className="font-mono font-bold text-slate-900 text-xs">
+													{app.short_registration_number}
+												</span>
+												<span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">
+													{app.type_display}
+												</span>
+											</div>
+											<StatusBadge status={app.status} label={app.status_display} size="xs" />
+										</div>
+
+										{/* Кандидат и мета */}
+										<div className="space-y-1">
+											<div className="font-bold text-slate-900 text-sm leading-snug">
+												{app.full_name}
+											</div>
+											<div className="flex flex-wrap items-center gap-1.5">
+												{app.inn && (
+													<span className="text-[11px] text-slate-400 font-mono">
+														ИНН: {app.inn}
+													</span>
+												)}
+												{app.is_labor_migrant && (
+													<span className="inline-flex items-center gap-1 text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 px-1.5 py-0.5 rounded-md">
+														✈️ Мигрант{app.migration_country ? ` • ${app.migration_country}` : ''}
+													</span>
+												)}
+											</div>
+											<div className="pt-0.5">
+												{app.assigned_staff_name ? (
+													<span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#283375] bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-md">
+														<span className="w-1.5 h-1.5 rounded-full bg-[#283375]" />
+														Ведёт: {app.assigned_staff_name}
+													</span>
+												) : (
+													<span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+														<span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+														Куратор не назначен
+													</span>
+												)}
+											</div>
+										</div>
+
+										{/* Профессия и дата */}
+										<div className="bg-slate-50/80 rounded-xl p-2.5 border border-slate-100 flex items-start justify-between gap-3 text-xs">
+											<div className="min-w-0 flex-1">
+												<div className="font-semibold text-slate-800 leading-snug">
+													{app.profession || '—'}
+												</div>
+												{app.qualification_level && (
+													<div className="text-[11px] text-slate-400 mt-0.5">
+														{app.qualification_level}
+													</div>
+												)}
+											</div>
+											<div className="text-right shrink-0">
+												<div className="font-bold text-slate-700 text-[11px]">
+													{formatAppDate(app.created_at || app.submitted_at)}
+												</div>
+												<div className="text-[10px] text-slate-400 font-mono">
+													{formatAppTime(app.created_at || app.submitted_at)}
+												</div>
+											</div>
+										</div>
+
+										{/* Низ: контакты и кнопка «Открыть дело» */}
+										<div className="flex items-center justify-between gap-2 pt-0.5">
+											<div className="min-w-0">
+												{rawPhone ? (
+													<a
+														href={`tel:${rawPhone}`}
+														className="font-mono font-semibold text-xs text-slate-700 hover:text-[#283375] block truncate"
+													>
+														{rawPhone}
+													</a>
+												) : (
+													<span className="text-xs text-slate-400">—</span>
+												)}
+												{cleanPhone && (
+													<a
+														href={`https://wa.me/${cleanPhone}`}
+														target="_blank"
+														rel="noreferrer"
+														className="text-[11px] font-semibold text-emerald-600 hover:underline inline-flex items-center gap-1"
+													>
+														WhatsApp ↗
+													</a>
+												)}
+											</div>
+											<button
+												type="button"
+												onClick={() => onOpenApplication(app.id)}
+												className="px-4 py-2 rounded-xl bg-[#283375] text-white font-bold hover:bg-[#1e265c] transition-all text-xs cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+											>
+												Открыть дело
+											</button>
+										</div>
+									</div>
+								);
+							})}
+						</div>
+
+						{/* Десктопный вид: таблица */}
+						<div className="hidden md:block overflow-x-auto">
+							<table className="w-full text-left text-xs">
 							<thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
 								<tr>
-									<th className="py-3.5 px-4 whitespace-nowrap min-w-[130px]">№ Рег</th>
-									<th className="py-3.5 px-4">Кандидат</th>
+									<th className="py-3.5 px-4 whitespace-nowrap min-w-[100px]">№ Рег</th>
+									<th className="py-3.5 px-4 min-w-[230px]">Кандидат</th>
 									<th className="py-3.5 px-4">Профессия</th>
 									<th className="py-3.5 px-4 whitespace-nowrap">Тип</th>
-									<th className="py-3.5 px-4 whitespace-nowrap text-center min-w-[150px]">Контакты</th>
+									<th className="py-3.5 px-4 whitespace-nowrap text-center min-w-[135px]">Контакты</th>
 									<th className="py-3.5 px-4 whitespace-nowrap">Дата подачи</th>
-									<th className="py-3.5 px-4 whitespace-nowrap text-center min-w-[130px]">Статус</th>
+									<th className="py-3.5 px-4 whitespace-nowrap text-center min-w-[125px]">Статус</th>
 									<th className="py-3.5 px-4 text-right whitespace-nowrap">Действие</th>
 								</tr>
 							</thead>
@@ -223,14 +338,14 @@ export const ApplicationsQueueTable: React.FC<ApplicationsQueueTableProps> = ({
 														</span>
 													)}
 													{app.assigned_staff_name ? (
-														<span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#283375] bg-blue-50 border border-blue-200/80 px-1.5 py-0.5 rounded-md">
-															<span className="w-1.5 h-1.5 rounded-full bg-[#283375]" />
-															Ведёт: {app.assigned_staff_name}
+														<span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#283375] bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-md whitespace-nowrap">
+															<span className="w-1.5 h-1.5 rounded-full bg-[#283375] shrink-0" />
+															<span>Ведёт: {app.assigned_staff_name}</span>
 														</span>
 													) : (
-														<span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-md">
-															<span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-															Куратор не назначен
+														<span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap">
+															<span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+															<span>Куратор не назначен</span>
 														</span>
 													)}
 												</div>
@@ -276,11 +391,11 @@ export const ApplicationsQueueTable: React.FC<ApplicationsQueueTableProps> = ({
 													<StatusBadge status={app.status} label={app.status_display} size="sm" />
 												</div>
 											</td>
-											<td className="py-3.5 px-4 text-right">
+											<td className="py-3.5 px-4 text-right whitespace-nowrap">
 												<button
 													type="button"
 													onClick={() => onOpenApplication(app.id)}
-													className="px-3.5 py-1.5 rounded-xl bg-[#283375] text-white font-bold hover:bg-[#1e265c] transition-all text-xs cursor-pointer shadow-2xs"
+													className="px-3.5 py-1.5 rounded-xl bg-[#283375] text-white font-bold hover:bg-[#1e265c] transition-all text-xs cursor-pointer shadow-2xs whitespace-nowrap"
 												>
 													Открыть дело
 												</button>
@@ -290,7 +405,8 @@ export const ApplicationsQueueTable: React.FC<ApplicationsQueueTableProps> = ({
 								})}
 							</tbody>
 						</table>
-					</div>
+						</div>
+					</>
 				)}
 
 				{/* Информационный подвал таблицы с счетчиками */}

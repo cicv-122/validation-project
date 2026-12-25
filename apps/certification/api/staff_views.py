@@ -42,6 +42,11 @@ from .staff_directory_views import (
     StaffIndicators2026View,
 )
 
+from .staff_callback_views import (
+    StaffCallbacksListView,
+    StaffCallbackUpdateView,
+)
+
 from apps.document.services import get_or_create_app_for_certified_user
 
 __all__ = [

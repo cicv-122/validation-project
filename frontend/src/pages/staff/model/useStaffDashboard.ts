@@ -17,25 +17,35 @@ export const MAIN_TABS = [
 		desc: 'Входящие обращения граждан через сайт, проверка и экзамены',
 	},
 	{
+		id: 'consultations',
+		label: 'Консультации',
+		desc: 'Заявки на обратный звонок и первичную консультацию с сайта',
+	},
+	{
 		id: 'certified_registry',
 		label: 'Оцифровка реестра',
 		desc: 'Государственный архив выданных сертификатов, внесение ПИН/ИНН и сканов',
 	},
 ] as const;
 
-export type MainTabType = 'applications' | 'certified_registry';
+export type MainTabType = 'applications' | 'consultations' | 'certified_registry';
 
 export function useStaffDashboard() {
 	const navigate = useNavigate();
 	const [searchParams, setSearchParams] = useSearchParams();
 
-	// Active main view: 'applications' | 'certified_registry' (synced with URL ?tab=registry)
+	// Active main view: 'applications' | 'consultations' | 'certified_registry'
 	const [tabParam] = useUrlQueryState<string>('tab', {
 		defaultValue: '',
 		replace: true,
 	});
 
-	const activeMainTab: MainTabType = tabParam === 'registry' ? 'certified_registry' : 'applications';
+	const activeMainTab: MainTabType =
+		tabParam === 'registry'
+			? 'certified_registry'
+			: tabParam === 'consultations'
+			? 'consultations'
+			: 'applications';
 
 	const location = useLocation();
 
@@ -52,6 +62,15 @@ export function useStaffDashboard() {
 				(prev) => {
 					const next = new URLSearchParams(prev);
 					next.set('tab', 'registry');
+					return next;
+				},
+				{ replace: true }
+			);
+		} else if (tabId === 'consultations') {
+			setSearchParams(
+				() => {
+					const next = new URLSearchParams();
+					next.set('tab', 'consultations');
 					return next;
 				},
 				{ replace: true }

@@ -20,7 +20,12 @@ export default function Toolbar() {
 					<div className='flex justify-between items-center gap-2 sm:gap-4 md:gap-6'>
 						{/* Gov Logo */}
 						<div className='animate-fade-in-left flex-shrink-0 w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 flex items-center justify-center'>
-							<a href='https://www.gov.kg/ky' target='_blank' rel='noreferrer' className='w-full h-full block'>
+							<a
+								href='https://www.gov.kg/ky'
+								target='_blank'
+								rel='noreferrer'
+								className='w-full h-full block'
+							>
 								<img
 									className='w-full h-full object-contain aspect-square'
 									src={emblemKyrgyzstan}
@@ -32,7 +37,7 @@ export default function Toolbar() {
 						</div>
 
 						{/* Title */}
-						<div className='text-center flex-grow px-2 sm:px-4 min-w-0'>
+						<div className='text-center flex-grow px-2 sm:px-4 min-w-0 min-h-[48px] sm:min-h-[76px] md:min-h-[88px] flex flex-col justify-center'>
 							<p className='text-xs sm:text-xl md:text-3xl font-extrabold text-[#283375] leading-tight mb-1 uppercase tracking-tight'>
 								{t('Центр независимой сертификации и валидации')}
 							</p>

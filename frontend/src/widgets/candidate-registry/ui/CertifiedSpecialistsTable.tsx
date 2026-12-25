@@ -151,7 +151,88 @@ export const CertifiedSpecialistsTable: React.FC<CertifiedSpecialistsTableProps>
 				</div>
 			) : (
 				<div className={`transition-opacity duration-150 ${isUpdating ? 'opacity-40 pointer-events-none' : 'opacity-100'}`}>
-					<div className="overflow-x-auto pb-1 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-slate-50 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 [&::-webkit-scrollbar-thumb]:rounded-full">
+					{/* Мобильный карточный список */}
+					<div className="md:hidden divide-y divide-slate-100">
+						{certifiedList.map((item) => {
+							const hasRegNum = item.registration_number && !/^ЦС\s*№?\s*0+$/i.test(item.registration_number.trim());
+							return (
+								<div key={item.id} id={`candidate-card-${item.id}`} className="p-4 space-y-3 bg-white">
+									<div className="flex items-start gap-3">
+										{item.image_url || item.image ? (
+											<img
+												src={item.image_url || item.image || ''}
+												alt={item.full_name}
+												className="w-10 h-10 rounded-xl object-cover border border-slate-200 shadow-2xs shrink-0"
+											/>
+										) : (
+											<div className="w-10 h-10 rounded-xl bg-[#283375]/8 border border-[#283375]/15 flex items-center justify-center text-[#283375] font-extrabold text-xs shrink-0">
+												{getInitials(item.full_name)}
+											</div>
+										)}
+										<div className="min-w-0 flex-1">
+											<Link
+												to={`/staff/candidates/${item.id}`}
+												state={candidateDossierState(item.id)}
+												className="font-bold text-slate-900 text-sm leading-snug hover:text-[#283375] block"
+											>
+												{item.full_name}
+											</Link>
+											<div className="flex flex-wrap items-center gap-1.5 mt-1">
+												{hasRegNum ? (
+													<span className="font-mono font-bold text-[11px] text-blue-900 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100">
+														{item.registration_number}
+													</span>
+												) : (
+													<span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-semibold">
+														№ Не присвоен
+													</span>
+												)}
+												{item.inn ? (
+													<span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-mono">
+														✓ {item.inn}
+													</span>
+												) : (
+													<span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">
+														⚠ Без ИНН
+													</span>
+												)}
+											</div>
+										</div>
+									</div>
+
+									<div className="bg-slate-50/80 rounded-xl p-2.5 border border-slate-100 flex items-center justify-between gap-2 text-xs">
+										<div className="font-medium text-slate-700 leading-snug min-w-0 flex-1">
+											{formatProfessionTitle(item.profession)}
+										</div>
+										<div className="text-[11px] text-slate-500 whitespace-nowrap shrink-0 font-mono">
+											{item.issued_date || '—'}
+										</div>
+									</div>
+
+									<div className="flex items-center justify-end gap-2">
+										<button
+											type="button"
+											onClick={() => onDeleteSpecialist(item)}
+											className="px-3 py-2 rounded-xl text-red-600 bg-white border border-red-200/80 hover:bg-red-50 text-xs font-bold transition-all cursor-pointer"
+											title="Удалить специалиста из реестра"
+										>
+											Удалить
+										</button>
+										<Link
+											to={`/staff/candidates/${item.id}`}
+											state={candidateDossierState(item.id)}
+											className="flex-1 text-center px-3.5 py-2 rounded-xl bg-[#283375] text-white font-bold hover:bg-[#1e265c] transition-all text-xs shadow-2xs"
+										>
+											Открыть дело
+										</Link>
+									</div>
+								</div>
+							);
+						})}
+					</div>
+
+					{/* Десктопная таблица */}
+					<div className="hidden md:block overflow-x-auto pb-1 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-slate-50 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 [&::-webkit-scrollbar-thumb]:rounded-full">
 						<table className="w-full text-left text-xs">
 							<thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
 								<tr>

@@ -31,30 +31,32 @@ export const ApplicationsStatsBar: React.FC<ApplicationsStatsBarProps> = ({
 				</p>
 			</div>
 
-			<div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-				<div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 px-4 border border-white/15 text-center flex-1 sm:flex-initial min-w-[90px]">
-					<span className="text-[10px] uppercase font-bold text-blue-200 block">
-						Всего в приёмной
-					</span>
-					<span className="text-2xl font-black text-white">
-						{profile?.stats.total || 0}
-					</span>
-				</div>
-				<div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 px-4 border border-white/15 text-center flex-1 sm:flex-initial min-w-[90px]">
-					<span className="text-[10px] uppercase font-bold text-blue-200 block">
-						Валидация
-					</span>
-					<span className="text-2xl font-black text-white">
-						{profile?.stats.validation_count || 0}
-					</span>
-				</div>
-				<div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 px-4 border border-white/15 text-center flex-1 sm:flex-initial min-w-[90px]">
-					<span className="text-[10px] uppercase font-bold text-blue-200 block">
-						Сертификация
-					</span>
-					<span className="text-2xl font-black text-white">
-						{profile?.stats.certification_count || 0}
-					</span>
+			<div className="w-full lg:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+				<div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-3 w-full sm:w-auto">
+					<div className="bg-white/10 backdrop-blur-md rounded-2xl px-2 py-2.5 sm:p-3 sm:px-4 border border-white/15 text-center sm:min-w-[96px] flex flex-col justify-between">
+						<span className="text-[9px] sm:text-[10px] uppercase font-bold text-blue-200 leading-tight block">
+							Всего
+						</span>
+						<span className="text-xl sm:text-2xl font-black text-white mt-0.5">
+							{profile?.stats.total || 0}
+						</span>
+					</div>
+					<div className="bg-white/10 backdrop-blur-md rounded-2xl px-2 py-2.5 sm:p-3 sm:px-4 border border-white/15 text-center sm:min-w-[96px] flex flex-col justify-between">
+						<span className="text-[9px] sm:text-[10px] uppercase font-bold text-blue-200 leading-tight block">
+							Валидация
+						</span>
+						<span className="text-xl sm:text-2xl font-black text-white mt-0.5">
+							{profile?.stats.validation_count || 0}
+						</span>
+					</div>
+					<div className="bg-white/10 backdrop-blur-md rounded-2xl px-2 py-2.5 sm:p-3 sm:px-4 border border-white/15 text-center sm:min-w-[104px] flex flex-col justify-between">
+						<span className="text-[9px] sm:text-[10px] uppercase font-bold text-blue-200 leading-tight block truncate">
+							Сертификация
+						</span>
+						<span className="text-xl sm:text-2xl font-black text-white mt-0.5">
+							{profile?.stats.certification_count || 0}
+						</span>
+					</div>
 				</div>
 				<button
 					type="button"

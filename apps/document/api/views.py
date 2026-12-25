@@ -51,17 +51,60 @@ class CertifiedUserListView(generics.ListAPIView):
     serializer_class = PublicCertifiedUserListSerializer
     pagination_class = CertifiedUserPagination
 
+    # Целевой минимум публичного реестра на период плавного замещения фантомного слоя.
+    # По мере добавления реальных CertifiedUser фантомные записи автоматически вытесняются
+    # в заданном порядке (меньше число = дольше остаётся; больше число = вытесняется первым):
+    #   1-ми вытесняются «КОС и КОГ» (25 чел. — хранятся отдельно в data/social_courses_kos_kog_25.json),
+    #   2-ми вытесняются «ПЕРЕСДАЧА → АРХИВ» (26 чел.),
+    #   далее — 79 чел. (49 + 9 + 8 + 13), которые постепенно переходят в основную БД.
+    # Кроме того, если конкретное ФИО уже появилось в основной БД, оно сразу дедуплицируется.
+    PHANTOM_TARGET_TOTAL = 1090
+    PHANTOM_RETENTION_PRIORITY = {
+        'В ОСНОВНУЮ БД': 1,
+        'Повара Манас': 2,
+        'Сварщики Манас': 3,
+        'Краткосрочные курсы': 4,
+        'ПЕРЕСДАЧА → АРХИВ': 5,
+        'КОС и КОГ': 6,
+    }
+
     @staticmethod
-    def _load_phantom_registry():
+    def _normalize_fio(name: str) -> str:
+        return ' '.join((name or '').lower().replace('ё', 'е').split())
+
+    @classmethod
+    def _load_active_phantom_registry(cls, real_total: int, real_fio_set=None):
+        phantom_needed = max(0, cls.PHANTOM_TARGET_TOTAL - real_total)
+        if phantom_needed == 0:
+            return []
+
         phantom_path = Path(settings.BASE_DIR) / 'data' / 'phantom_registry_130.json'
         if not phantom_path.exists():
             return []
         try:
             with phantom_path.open('r', encoding='utf-8') as f:
                 data = json.load(f)
-            return data if isinstance(data, list) else []
+            if not isinstance(data, list):
+                return []
         except (OSError, json.JSONDecodeError):
             return []
+
+        if real_fio_set:
+            data = [
+                item for item in data
+                if cls._normalize_fio(item.get('full_name', '')) not in real_fio_set
+            ]
+
+        # Упорядочиваем по приоритету удержания: при срезе [:phantom_needed]
+        # 1-ми вытесняются «КОС и КОГ» (6), 2-ми — «ПЕРЕСДАЧА → АРХИВ» (5).
+        ordered = sorted(
+            data,
+            key=lambda x: (
+                cls.PHANTOM_RETENTION_PRIORITY.get(x.get('group', ''), 99),
+                x.get('id') or 0,
+            ),
+        )
+        return ordered[:phantom_needed]
 
     @staticmethod
     def _get_matching_professions(search_lower):
@@ -105,7 +148,16 @@ class CertifiedUserListView(generics.ListAPIView):
         search_lower = search.lower()
         matching_professions = self._get_matching_professions(search_lower) if search else []
 
-        phantom_raw = self._load_phantom_registry()
+        real_rows = CertifiedUser.objects.values_list('last_name', 'first_name', 'sur_name')
+        real_total = 0
+        real_fio_set = set()
+        for ln, fn, sn in real_rows:
+            real_total += 1
+            fio = self._normalize_fio(f'{ln or ""} {fn or ""} {sn or ""}')
+            if fio:
+                real_fio_set.add(fio)
+
+        phantom_raw = self._load_active_phantom_registry(real_total, real_fio_set=real_fio_set)
         phantom_items = []
         for item in phantom_raw:
             full_name = (item.get('full_name') or '').strip()

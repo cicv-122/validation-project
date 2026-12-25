@@ -30,18 +30,20 @@ export function NavLanguageDropdown({
 	};
 
 	return (
-		<div className='border-l border-white/20 pl-2.5 ml-1 flex items-center h-full flex-shrink-0'>
+		<div className='border-l border-white/20 pl-3 ml-2 flex items-center h-full flex-shrink-0'>
 			<div ref={langDropdownRef} className='relative flex items-center h-full'>
 				<button
 					type='button'
 					onClick={onToggle}
-					className='h-10 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-xl text-white/95 hover:text-white hover:bg-white/10 transition-colors duration-150 font-semibold text-xs lg:text-sm cursor-pointer select-none border border-white/20 shadow-2xs'
+					className='h-10 w-[134px] px-3 inline-flex items-center justify-between gap-1.5 rounded-xl text-white/95 hover:text-white hover:bg-white/10 transition-colors duration-150 font-semibold text-xs lg:text-sm cursor-pointer select-none border border-white/20 shadow-2xs'
 					title={t('Сменить язык')}
 				>
-					<span className='text-sm sm:text-base leading-none'>{currentLang.flag}</span>
-					<span className='font-bold whitespace-nowrap'>{currentLang.label}</span>
+					<span className='inline-flex items-center gap-1.5 min-w-0'>
+						<span className='text-sm sm:text-base leading-none shrink-0'>{currentLang.flag}</span>
+						<span className='font-bold whitespace-nowrap'>{currentLang.label}</span>
+					</span>
 					<svg
-						className={`w-3.5 h-3.5 opacity-80 ml-0.5 transition-transform duration-200 ${
+						className={`w-3.5 h-3.5 opacity-80 shrink-0 transition-transform duration-200 ${
 							isOpen ? 'rotate-180' : ''
 						}`}
 						fill='none'
